@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive English Error Identification practice with 60 questions, answer keys, corrections, and explanations.">
+  <title>Error Identification Practice | 60 Questions</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <nav class="topbar" aria-label="Page controls">
+        <a class="brand" href="#top" aria-label="Error Identification home">
+          <span class="brand-mark">EI</span>
+          <span>Error Identification</span>
+        </a>
+        <div class="top-actions">
+          <button class="icon-btn" id="decreaseFont" type="button" aria-label="Decrease font size">A−</button>
+          <button class="icon-btn" id="increaseFont" type="button" aria-label="Increase font size">A+</button>
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode">◐</button>
+        </div>
+      </nav>
+
+      <div class="hero-content" id="top">
+        <div>
+          <p class="eyebrow">English Grammar Practice</p>
+          <h1>Find the error.<br><span>Understand the rule.</span></h1>
+          <p class="hero-copy">Choose the underlined part that needs correction. Check your work, review the corrected sentence, and learn from a brief explanation.</p>
+        </div>
+        <div class="hero-card" aria-label="Activity overview">
+          <div><strong>60</strong><span>Questions</span></div>
+          <div><strong>4</strong><span>Choices each</span></div>
+          <div><strong>10</strong><span>Question sets</span></div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="dashboard" aria-label="Quiz progress">
+        <div class="progress-copy">
+          <span id="progressText">0 of 60 answered</span>
+          <strong id="scoreText" aria-live="polite">Ready to begin</strong>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="set-tabs" id="setTabs" aria-label="Question sets"></div>
+
+        <div class="toolbar">
+          <div class="filter-group" role="group" aria-label="Question filter">
+            <button class="filter-btn active" data-filter="all" type="button">All</button>
+            <button class="filter-btn" data-filter="unanswered" type="button">Unanswered</button>
+            <button class="filter-btn" data-filter="incorrect" type="button">Incorrect</button>
+          </div>
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="searchInput" type="search" placeholder="Search questions or grammar points" aria-label="Search questions">
+          </label>
+        </div>
+      </section>
+
+      <section class="quiz-panel" aria-labelledby="quizHeading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Practice mode</p>
+            <h2 id="quizHeading">Choose A, B, C, or D</h2>
+          </div>
+          <button id="revealAllBtn" class="secondary-btn" type="button">Show answer key</button>
+        </div>
+        <div id="questionsContainer" class="question-list"></div>
+        <div id="emptyState" class="empty-state" hidden>
+          <strong>No questions match this view.</strong>
+          <span>Try another filter or clear the search.</span>
+        </div>
+      </section>
+
+      <section class="sticky-actions" aria-label="Quiz actions">
+        <div>
+          <span id="answeredMini">0/60 answered</span>
+          <small>Your selections are saved in this browser.</small>
+        </div>
+        <div class="action-buttons">
+          <button id="resetBtn" class="ghost-btn" type="button">Reset</button>
+          <button id="checkBtn" class="primary-btn" type="button">Check answers</button>
+        </div>
+      </section>
+
+      <section class="answer-key-section" id="answerKeySection" hidden aria-labelledby="answerKeyHeading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Complete review</p>
+            <h2 id="answerKeyHeading">Answer key</h2>
+          </div>
+          <button id="printBtn" class="secondary-btn" type="button">Print / Save PDF</button>
+        </div>
+        <div class="key-grid" id="answerKeyGrid"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Built as a standalone HTML, CSS, and JavaScript learning page.</p>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
